@@ -1,13 +1,32 @@
 -- Markdown preview, used only as a split preview (<leader>ms).
+
 return {
-  "OXY2DEV/markview.nvim",
-  -- Upstream: don't lazy-load; markview lazy-loads itself and gets slower if deferred.
-  -- `keys` below only defines the mapping.
-  lazy = false,
-  opts = {
-    preview = { enable = false }, -- no in-buffer rendering; only the split preview is used
-  },
-  keys = {
-    { "<leader>ms", "<cmd>Markview splitToggle<cr>", desc = "Markview split preview" },
+  {
+    "OXY2DEV/markview.nvim",
+    lazy = false,
+
+    config = function()
+      local presets = require("markview.presets")
+
+      require("markview").setup({
+        preview = {
+          enable = false,
+          icon_provider = "internal",
+          max_buf_lines = 1000,
+        },
+
+        markdown = {
+          headings = presets.headings.marker,
+        },
+      })
+
+      vim.keymap.set("n", "<leader>mp", "<CMD>Markview<CR>", {
+        desc = "Toggle Markdown rendering",
+      })
+
+      vim.keymap.set("n", "<leader>ms", "<CMD>Markview splitToggle<CR>", {
+        desc = "Toggle Markdown split preview",
+      })
+    end,
   },
 }
