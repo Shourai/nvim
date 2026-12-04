@@ -46,6 +46,8 @@ file still holds.
 | Keys                        | What it does                                         |
 |-----------------------------|------------------------------------------------------|
 | `<leader>ff` / `fb` / `fg` / `ft` | fzf-lua: files / buffers / live grep / all pickers |
+| `<leader>fr`                | fzf-lua: resume the last picker                      |
+| `<leader>fs` / `fd` / `fo` / `fh` | fzf-lua: symbols / diagnostics (this file) / recent files / help |
 | `<leader>g`                 | lazygit                                              |
 | `<leader>ms`                | markview split preview                               |
 | `<leader>pr`                | Python: run the file in a tmux pane                  |

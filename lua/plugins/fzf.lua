@@ -17,6 +17,11 @@ return {
     { "<leader>fb", "<cmd>FzfLua buffers<cr>", desc = "Find buffers" },
     { "<leader>fg", "<cmd>FzfLua live_grep<cr>", desc = "Live grep" },
     { "<leader>ft", "<cmd>FzfLua builtin<cr>", desc = "All fzf-lua pickers" },
+    { "<leader>fr", "<cmd>FzfLua resume<cr>", desc = "Resume the last picker" },
+    { "<leader>fs", "<cmd>FzfLua lsp_document_symbols<cr>", desc = "Symbols in this file" },
+    { "<leader>fd", "<cmd>FzfLua diagnostics_document<cr>", desc = "Diagnostics in this file" },
+    { "<leader>fo", "<cmd>FzfLua oldfiles<cr>", desc = "Recently opened files" },
+    { "<leader>fh", "<cmd>FzfLua helptags<cr>", desc = "Help pages" },
   },
   opts = {},
 }
