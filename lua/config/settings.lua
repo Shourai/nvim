@@ -50,6 +50,7 @@ opt.relativenumber = true -- set relative numbered lines
 opt.termguicolors = true  -- Enables 24 bit RGB colors in the TUI
 opt.showmode = false      -- don't show mode as it's already in the status line
 opt.scrolloff = 5         -- Minimal number of screen lines to keep above and below the cursor.
+opt.winborder = "rounded" -- border on floating windows: LSP hover, blink.cmp menus, Mason
 
 -----------------------------------------------------------
 -- Tabs, indent
