@@ -23,7 +23,7 @@ file still holds.
 | Path                  | Contains                                                         |
 |-----------------------|------------------------------------------------------------------|
 | `init.lua`            | loads the files in `lua/config/`                                 |
-| `lua/config/`         | settings, filetypes, keymaps, autocommands, LSP list, Python runner, lazy.nvim |
+| `lua/config/`         | settings, filetypes, keymaps, autocommands, LSP list, Mason package list, health check, Python runner, lazy.nvim |
 | `lua/plugins/`        | one file per plugin (lazy.nvim spec)                             |
 | `after/ftplugin/`     | per-filetype setup (Python runner keys)                          |
 | `lsp/`                | overrides on top of nvim-lspconfig's configs (Ruff's hover is off; Pyright's is used) |
@@ -37,7 +37,7 @@ file still holds.
 | Formatters  | `lua/plugins/conform.lua`    | on `:w`; unlisted filetypes use the LSP                 |
 | Linters     | `lua/plugins/nvim-lint.lua`  | on read, save and leaving insert mode; Python and Terraform via their LSPs |
 | Parsers     | `lua/plugins/treesitter.lua` | installed automatically                                 |
-| Mason tools | `lua/plugins/mason.lua`      | the list `:MasonInstallAll` installs; keep it in sync with the three above |
+| Mason tools | `lua/config/mason_packages.lua` | the list `:MasonInstallAll` installs; keep it in sync with the three above. `:checkhealth config` lists the missing ones |
 
 ## Keys
 

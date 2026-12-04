@@ -4,26 +4,7 @@ return {
   "mason-org/mason.nvim",
   opts = {},
   init = function()
-    -- Every tool this config uses (Mason package names). Keep in sync with
-    -- lua/config/lsp.lua, lua/plugins/conform.lua and lua/plugins/nvim-lint.lua.
-    local packages = {
-      "ansible-language-server",
-      "ansible-lint",
-      "jsonlint",
-      "lua-language-server",
-      "markdownlint-cli2",
-      "marksman",
-      "prettier",
-      "pyright",
-      "ruff",
-      "shellcheck",
-      "shfmt",
-      "terraform-ls",
-      "tflint",
-      "typescript-language-server",
-      "yaml-language-server",
-      "yamllint",
-    }
+    local packages = require("config.mason_packages")
 
     -- Install only what's missing (plain :MasonInstall reinstalls installed packages)
     vim.api.nvim_create_user_command("MasonInstallAll", function()
