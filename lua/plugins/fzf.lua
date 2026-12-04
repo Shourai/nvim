@@ -3,6 +3,15 @@ return {
   "ibhagwan/fzf-lua",
   dependencies = { "nvim-tree/nvim-web-devicons" }, -- file icons
   cmd = "FzfLua",
+  init = function()
+    -- Show vim.ui.select lists (code actions, LSP choices) in fzf-lua. The stub loads
+    -- fzf-lua on the first list, which then replaces it with its own vim.ui.select.
+    ---@diagnostic disable-next-line: duplicate-set-field
+    vim.ui.select = function(...)
+      require("fzf-lua").register_ui_select()
+      return vim.ui.select(...)
+    end
+  end,
   keys = {
     { "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Find files" },
     { "<leader>fb", "<cmd>FzfLua buffers<cr>", desc = "Find buffers" },
