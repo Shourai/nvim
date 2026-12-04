@@ -4,6 +4,8 @@ return {
   lazy = false,
   ---@type snacks.Config
   opts = {
+    -- Files over 1.5 MB (or minified) get filetype "bigfile": no LSP, Treesitter or linting
+    bigfile = { enabled = true },
     input = { enabled = true },
     lazygit = { enabled = true },
   },
