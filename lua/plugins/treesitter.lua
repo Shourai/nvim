@@ -2,6 +2,7 @@
 -- here; highlighting is started per buffer by the FileType autocmd at the bottom.
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main", -- this config uses the main-branch API (get_installed, install); master lacks it
   lazy = false, -- nvim-treesitter (main branch) does not support lazy-loading
   build = ':TSUpdate',
   config = function()
