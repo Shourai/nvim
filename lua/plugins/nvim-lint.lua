@@ -5,22 +5,35 @@ return {
   config = function()
     local lint = require("lint")
 
-    -- Python (ruff) and Terraform (tflint) are linted by their LSPs, see lua/config/lsp.lua
+    -- Shell, JSON, Python, Terraform and Ansible are linted by their language servers
     lint.linters_by_ft = {
-      json = { "jsonlint" },
       markdown = { "markdownlint-cli2" },
-      sh = { "shellcheck" },
       yaml = { "yamllint" },
+      ["yaml.ansible"] = {}, -- ansible-lint (through ansiblels) already includes yamllint
     }
 
-    -- Use this repo's linter configs (cfg_linters/) instead of per-project ones
+    -- The project's own config if it has one, else this repo's
+    local function config_file(names, fallback)
+      return function()
+        local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(0))
+        return vim.fs.find(names, { path = dir, upward = true, type = "file", follow = true })[1]
+          or vim.fn.stdpath("config") .. "/cfg_linters/" .. fallback
+      end
+    end
+
+    -- args replaces nvim-lint's defaults, so the stdin ("-") and output format flags must be repeated
     lint.linters["markdownlint-cli2"].args = {
       "--config",
-      vim.fn.stdpath("config") .. "/cfg_linters/global.markdownlint.jsonc",
+      config_file({
+        ".markdownlint-cli2.jsonc", ".markdownlint-cli2.yaml", ".markdownlint-cli2.cjs", ".markdownlint-cli2.mjs",
+        ".markdownlint.jsonc", ".markdownlint.json", ".markdownlint.yaml", ".markdownlint.yml",
+      }, "global.markdownlint.jsonc"),
+      "-",
     }
     lint.linters.yamllint.args = {
-      "-c",
-      vim.fn.stdpath("config") .. "/cfg_linters/yamllint.yaml",
+      "--format", "parsable", "-c",
+      config_file({ ".yamllint", ".yamllint.yaml", ".yamllint.yml" }, "yamllint.yaml"),
+      "-",
     }
 
     vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
