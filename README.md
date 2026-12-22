@@ -26,7 +26,7 @@ file still holds.
 | `lua/config/`         | settings, filetypes, keymaps, autocommands, LSP list, Mason package list, health check, Python runner, lazy.nvim |
 | `lua/plugins/`        | one file per plugin (lazy.nvim spec)                             |
 | `after/ftplugin/`     | per-filetype setup (Python runner keys)                          |
-| `lsp/`                | overrides on top of nvim-lspconfig's configs (Ruff's hover is off; Pyright's is used) |
+| `lsp/`                | overrides on top of nvim-lspconfig's configs (Ruff's hover is off, Pyright's is used; JSON schemas; no Docker telemetry) |
 | `cfg_linters/`        | markdownlint and yamllint config                                 |
 
 ## LSPs, formatters and linters
@@ -50,7 +50,7 @@ file still holds.
 | `<leader>fs` / `fd` / `fo` / `fh` | fzf-lua: symbols / diagnostics (this file) / recent files / help |
 | `<leader>cf`                | format this file                                     |
 | `<leader>g`                 | lazygit                                              |
-| `<leader>ms`                | markview split preview                               |
+| `<leader>ms`                | markview split preview (Markdown files)              |
 | `<leader>pr`                | Python: run the file in a tmux pane                  |
 | `<leader>pp`                | Python: run the file, show the output when it exits  |
 | `<leader>ts`                | Python: choose the tmux pane for `<leader>pr`        |
@@ -85,6 +85,10 @@ LSP keys are Neovim's defaults (`:h lsp-defaults`):
 - `q` closes help, man, quickfix and checkhealth windows.
 - Over SSH, yanks reach the local clipboard (OSC 52), but `p` pastes Neovim's own register: paste
   text copied outside Neovim with the terminal's paste key.
+- Copying over SSH from inside a _local_ tmux needs `set -s set-clipboard on` in the local tmux
+  config. The default, `external`, ignores the copy.
+- `Q` places multiple cursors (new in Neovim 0.13). Neovim clears them with `Ctrl-l`, but tmux.nvim
+  uses that key to move between panes, so it doesn't work here.
 
 Inspired by [vhyrro](https://www.youtube.com/@vhyrro), [MrJakob](https://www.youtube.com/@MrJakob),
 [theradlectures](https://www.youtube.com/@theradlectures) and
