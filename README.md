@@ -37,7 +37,7 @@ file still holds.
 | Formatters  | `lua/plugins/conform.lua`    | on `:w`; unlisted filetypes use the LSP                 |
 | Linters     | `lua/plugins/nvim-lint.lua`  | on read, save and leaving insert mode; shell, JSON, Python, Terraform and Ansible via their LSPs. A project's markdownlint or yamllint config wins over `cfg_linters/` |
 | Parsers     | `lua/plugins/treesitter.lua` | installed automatically                                 |
-| Mason tools | `lua/config/mason_packages.lua` | the list `:MasonInstallAll` installs; keep it in sync with the three above. `:checkhealth config` lists the missing ones |
+| Mason tools | `lua/config/mason_packages.lua` | the list `:MasonInstallAll` installs; keep it in sync with the three above. `:checkhealth config` lists the missing ones and checks the external programs above |
 
 ## Keys
 
