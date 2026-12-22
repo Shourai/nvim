@@ -1,4 +1,4 @@
--- Treesitter parsers and highlighting (main branch, Neovim 0.12+). Parsers are installed
+-- Treesitter parsers and highlighting (main branch, Neovim 0.13+). Parsers are installed
 -- here; highlighting is started per buffer by the FileType autocmd at the bottom.
 return {
   "nvim-treesitter/nvim-treesitter",

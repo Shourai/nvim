@@ -18,6 +18,11 @@ opt.swapfile = false                  -- creates a swapfile
 opt.backup = false                    -- don't create backup file
 opt.undofile = true                   -- save undo history to undo file
 
+-- No plugin here uses these; without this, opening a Python file spends ~23 ms looking for one
+for _, provider in ipairs({ "python3", "ruby", "perl", "node" }) do
+  g["loaded_" .. provider .. "_provider"] = 0
+end
+
 -----------------------------------------------------------
 -- Clipboard support for OSC 52
 -----------------------------------------------------------

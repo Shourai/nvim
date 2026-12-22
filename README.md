@@ -1,6 +1,6 @@
 # Neovim
 
-Neovim 0.12+ config for Arch Linux, Ubuntu and macOS. The [dotfiles](https://github.com/Shourai/dotfiles)
+Neovim 0.13+ config for Arch Linux, Ubuntu and macOS. The [dotfiles](https://github.com/Shourai/dotfiles)
 setup clones it to `~/Documents/github/nvim`, links it to `~/.config/nvim` and installs everything
 below. Without the dotfiles:
 
