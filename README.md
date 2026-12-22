@@ -48,6 +48,7 @@ file still holds.
 | `<leader>ff` / `fb` / `fg` / `ft` | fzf-lua: files / buffers / live grep / all pickers |
 | `<leader>fr`                | fzf-lua: resume the last picker                      |
 | `<leader>fs` / `fd` / `fo` / `fh` | fzf-lua: symbols / diagnostics (this file) / recent files / help |
+| `<leader>cf`                | format this file                                     |
 | `<leader>g`                 | lazygit                                              |
 | `<leader>ms`                | markview split preview                               |
 | `<leader>pr`                | Python: run the file in a tmux pane                  |
@@ -73,7 +74,7 @@ LSP keys are Neovim's defaults (`:h lsp-defaults`):
 - **Edits are written without asking**: modified buffers are saved when you leave them or Neovim
   loses focus, and `autowriteall` makes `:q`, `:e` and buffer switches write too. Formatting runs
   on writes you trigger (`:w`, and `:q`/`:e` through `autowriteall`), not on the leave/focus
-  autosaves.
+  autosaves. Ansible files are only formatted by `<leader>cf`, never on write.
 - Files over 1.5 MB, or minified ones, open as filetype `bigfile` (Snacks): only basic syntax
   highlighting, no LSP, Treesitter or linting, so Neovim doesn't hang on them.
 - Completion (blink.cmp): `Tab` accepts (super-tab preset).
