@@ -4,12 +4,16 @@
 
 vim.lsp.enable({
   "ansiblels",
+  "bashls",
+  "docker_language_server",
+  "jsonls",
   "lua_ls",
   "marksman",
   "pyright",
   "ruff",
-  "terraformls",
   "tflint",
+  "tofu_ls",
+  "tombi",
   "ts_ls",
   "yamlls",
 })

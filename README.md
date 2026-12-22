@@ -11,8 +11,8 @@ nvim               # first start installs lazy.nvim, the plugins and the parsers
 ```
 
 Needs: `tree-sitter` CLI, a C compiler, `curl`, `tar` (parsers); `npm`/`node`, `python3`, `unzip`
-(Mason); `fzf`, `ripgrep`, `fd` (fzf-lua); `lazygit` (`<leader>g`); `tofu` (Terraform formatting;
-only on the dev VM, other machines skip it).
+(Mason); `fzf`, `ripgrep`, `fd` (fzf-lua); `lazygit` (`<leader>g`); `tofu` (OpenTofu: formatting and
+`tofu_ls`; only on the dev VM, other machines skip formatting).
 
 **Update**: `:Lazy sync`, `:MasonUpdate`, `:TSUpdate`, then `:checkhealth`. Plugin versions aren't
 pinned (`lazy-lock.json` is gitignored): `:Lazy restore` can only go back to what the local lock
@@ -35,7 +35,7 @@ file still holds.
 |-------------|------------------------------|---------------------------------------------------------|
 | LSP servers | `lua/config/lsp.lua`         | the servers to start; configs from nvim-lspconfig, overridden by `lsp/` |
 | Formatters  | `lua/plugins/conform.lua`    | on `:w`; unlisted filetypes use the LSP                 |
-| Linters     | `lua/plugins/nvim-lint.lua`  | on read, save and leaving insert mode; Python and Terraform via their LSPs |
+| Linters     | `lua/plugins/nvim-lint.lua`  | on read, save and leaving insert mode; shell, JSON, Python, Terraform and Ansible via their LSPs. A project's markdownlint or yamllint config wins over `cfg_linters/` |
 | Parsers     | `lua/plugins/treesitter.lua` | installed automatically                                 |
 | Mason tools | `lua/config/mason_packages.lua` | the list `:MasonInstallAll` installs; keep it in sync with the three above. `:checkhealth config` lists the missing ones |
 

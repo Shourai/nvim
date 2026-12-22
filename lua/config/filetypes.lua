@@ -5,6 +5,9 @@ vim.filetype.add({
     tf = "terraform",
   },
   pattern = {
+    -- Compose files get their own filetype, so the Docker language server attaches to them
+    ["docker%-compose.*%.ya?ml"] = "yaml.docker-compose",
+    ["compose.*%.ya?ml"] = "yaml.docker-compose",
     -- Ansible content (ansiblels, ansible-lint and yamllint attach to yaml.ansible).
     -- Lua patterns have no alternation, so each role directory is listed separately.
     [".*/playbooks?/.*%.ya?ml"] = "yaml.ansible",

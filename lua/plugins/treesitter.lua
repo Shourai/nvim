@@ -10,8 +10,8 @@ return {
 
     -- Parsers to keep installed
     local parsers = {
-      "bash", "css", "hcl", "html", "javascript", "json", "lua", "markdown", "markdown_inline",
-      "python", "regex", "terraform", "toml", "tsx", "typescript", "vim", "vimdoc", "yaml",
+      "bash", "css", "dockerfile", "hcl", "html", "javascript", "json", "lua", "markdown",
+      "markdown_inline", "python", "regex", "terraform", "toml", "tsx", "typescript", "vim", "vimdoc", "yaml",
     }
 
     -- Start treesitter in a buffer if a parser for its filetype is installed
